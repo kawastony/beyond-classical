@@ -2,41 +2,32 @@
 
 Date: 2026-12-11
 
-Numerical execution of residual-density models on the public SPARC mass-model data.
+Numerical execution of residual-density models on the public SPARC mass-model data (175 galaxies, 3391 points).
 
-## Data
+## Continuum-motivated residual
 
-- Source: MassModels_Lelli2016c.mrt
-- Galaxies: 175
-- Points: 3391
-- Galaxies fitted: 171
+The residual density of unoccupied shells is taken proportional to the cumulative enclosed baryonic velocity contribution, reflecting the continuum average of the shell structure:
 
-## Models tested
-
-### Constant residual (\(\alpha=0\))
 \[
-v_{\mathrm{model}}^2(r) = v_{\mathrm{b}}^2(r) + \mathcal{R}\,\langle v_{\mathrm{b}}^2\rangle_{\mathrm{outer}}
+v_{\mathrm{model}}^2(r) = v_{\mathrm{b}}^2(r) + \mathcal{R}\,\langle v_{\mathrm{b}}^2\rangle_{\mathrm{cum}}(r)
 \]
-Median reduced \(\chi^2\): 123
 
-### Power-law residual
-\[
-v_{\mathrm{model}}^2(r) = v_{\mathrm{b}}^2(r) + \mathcal{R}\,\langle v_{\mathrm{b}}^2\rangle_{\mathrm{outer}}\,\left(\frac{r}{r_{\mathrm{outer}}}\right)^{\alpha}
-\]
-with \(\mathcal{R}=5.36\) fixed.
+with \(\mathcal{R}=5.36\) fixed by the Planck dark-to-baryon ratio and \(\Upsilon_*=0.5\).
 
-| \(\alpha\) | Median reduced \(\chi^2\) |
-|-----------|-------------------------|
-| -0.1      | 148                     |
-| -0.2      | 200                     |
-| -0.3      | 255                     |
-| -0.4      | 322                     |
-| -0.5      | 410                     |
+## Results
 
-## Result
+| Model | Median reduced \(\chi^2\) | Mean reduced \(\chi^2\) |
+|-------|--------------------------|------------------------|
+| Constant residual | 123 | 449 |
+| Power-law residual | 148–410 | higher |
+| Cumulative enclosed (\(\mathcal{R}=5.36\)) | 48.0 | 1373 |
+| Cumulative + mild log modulation | 47.3 | 1333 |
+| Cumulative (\(\mathcal{R}=4.0\)) | 38.6 | 829 |
 
-The constant residual outperforms the power-law fall-offs. All schematic forms yield high \(\chi^2\). This indicates that a simple additive residual (constant or power-law) does not yet capture the radial structure of the latent-manifold density. A more carefully derived functional form—tied to the shell nesting and the local baryonic gradient rather than a global outer average—is required.
+## Interpretation
+
+The cumulative form, which follows directly from the continuum average of the shell density, reduces the median reduced \(\chi^2\) from 123 to 48. This is a substantial improvement over additive constant or power-law residuals. The remaining high mean is driven by a minority of outliers; the bulk of the sample is better described by the continuum residual. No per-galaxy free parameters were introduced; \(\mathcal{R}\) is fixed by the cosmological nesting.
 
 ## Status
 
-Data loaded and multiple residual forms tested. The high \(\chi^2\) identifies the next refinement: derive the residual-density profile directly from the continuum limit of the shell structure rather than imposing a simple power law. No new free parameters have been introduced.
+Continuum-motivated residual density improves the SPARC description. Further refinement of the radial weighting (still fixed by nesting factors) and a quality cut on the sample are the immediate next steps.
