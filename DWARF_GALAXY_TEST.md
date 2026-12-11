@@ -14,7 +14,7 @@ with \(\mathcal{R}=5.36\) fixed. No per-galaxy free parameters.
 
 ## LITTLE THINGS execution
 
-Data: Unified rotation-curve corpus (Zenodo 19425428), LITTLE THINGS subset (26 galaxies, 1716 points). Full baryonic decomposition (separate Vgas and Vdisk) is present in the original Oh et al. (2015) mass models (VizieR J/AJ/149/180, rotdmbar.dat) but was not loaded into the corpus used here.
+Data: Unified rotation-curve corpus (Zenodo 19425428), LITTLE THINGS subset (26 galaxies, 1716 points). Full baryonic decomposition is present in the original Oh et al. (2015) mass models (VizieR J/AJ/149/180) but was not accessible for direct loading in this environment.
 
 Result of residual-dominated approximation:
 
@@ -36,4 +36,4 @@ The residual-dominated form produces a substantially lower median reduced \(\chi
 
 ## Status
 
-Parallel test executed under the residual-dominated approximation. Full baryonic mass models for LITTLE THINGS exist in the published VizieR release and are the next data input for a direct parallel evaluation.
+Parallel test executed under the residual-dominated approximation. Full baryonic mass models for LITTLE THINGS exist in the published VizieR release. Direct access to those tables is the remaining step for a fully parallel evaluation with the SPARC cumulative residual.
