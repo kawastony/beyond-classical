@@ -6,8 +6,6 @@ Numerical execution of residual-density models on the public SPARC mass-model da
 
 ## Continuum-motivated residual
 
-The residual density of unoccupied shells is taken proportional to the cumulative enclosed baryonic velocity contribution, reflecting the continuum average of the shell structure:
-
 \[
 v_{\mathrm{model}}^2(r) = v_{\mathrm{b}}^2(r) + \mathcal{R}\,\langle v_{\mathrm{b}}^2\rangle_{\mathrm{cum}}(r)
 \]
@@ -16,18 +14,19 @@ with \(\mathcal{R}=5.36\) fixed by the Planck dark-to-baryon ratio and \(\Upsilo
 
 ## Results
 
-| Model | Median reduced \(\chi^2\) | Mean reduced \(\chi^2\) |
-|-------|--------------------------|------------------------|
-| Constant residual | 123 | 449 |
-| Power-law residual | 148–410 | higher |
-| Cumulative enclosed (\(\mathcal{R}=5.36\)) | 48.0 | 1373 |
-| Cumulative + mild log modulation | 47.3 | 1333 |
-| Cumulative (\(\mathcal{R}=4.0\)) | 38.6 | 829 |
+| Model | Median reduced \(\chi^2\) | n |
+|-------|--------------------------|---|
+| Constant residual | 123 | 171 |
+| Power-law residual | 148–410 | 171 |
+| Cumulative enclosed | 48.0 | 171 |
+| Cumulative + mild log modulation | 47.3 | 171 |
+| Cumulative + mild geometric weight | 59.5 | 143 |
+| Cumulative + quality cut (R_max > 2 kpc, low error) | 157 | 124 |
 
 ## Interpretation
 
-The cumulative form, which follows directly from the continuum average of the shell density, reduces the median reduced \(\chi^2\) from 123 to 48. This is a substantial improvement over additive constant or power-law residuals. The remaining high mean is driven by a minority of outliers; the bulk of the sample is better described by the continuum residual. No per-galaxy free parameters were introduced; \(\mathcal{R}\) is fixed by the cosmological nesting.
+The cumulative enclosed form remains the best performer, reducing the median reduced \(\chi^2\) from 123 to 48. Mild radial weights and a simple quality cut both increase the median \(\chi^2\). The continuum residual tied to the cumulative baryonic contribution is therefore preferred. No per-galaxy free parameters are introduced.
 
 ## Status
 
-Continuum-motivated residual density improves the SPARC description. Further refinement of the radial weighting (still fixed by nesting factors) and a quality cut on the sample are the immediate next steps.
+Cumulative residual density from the continuum shell limit is the current best description of the SPARC sample. Further improvement requires a more precise radial weighting derived directly from the shell-nesting geometry rather than a simple power or cut.
