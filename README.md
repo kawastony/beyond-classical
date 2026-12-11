@@ -18,6 +18,7 @@ Beyond Classical: Structural Exhaustion of the 6 Laws — diagnostic of locked m
 - [DARK_MATTER_DARK_ENERGY.md](DARK_MATTER_DARK_ENERGY.md) — Dark Matter as residual stress of unoccupied shells; Dark Energy as geometric tension of flux continuity. Both emerge without new particles or fluids; ratio of order 5 is consistent with cosmology.
 - [COSMOLOGICAL_AND_ROTATION_PREDICTIONS.md](COSMOLOGICAL_AND_ROTATION_PREDICTIONS.md) — Order-of-magnitude accounts for the cosmological constant from geometric tension and for flat galactic rotation curves from unoccupied-shell residual density.
 - [CALIBRATION_COSMOLOGY_AND_SPARC.md](CALIBRATION_COSMOLOGY_AND_SPARC.md) — Calibration of the residual-density ratio of order 5 against Planck \(\Omega_c/\Omega_b \approx 5.36\) and against the flattening of SPARC rotation curves.
+- [NEXT_STEPS_CALIBRATION.md](NEXT_STEPS_CALIBRATION.md) — Explicit procedures for refined \(\rho_\Lambda\) evaluation and residual-density fitting to SPARC rotation curves.
 - [STRONG_AND_WEAK_FORCES.md](STRONG_AND_WEAK_FORCES.md) — Strong force as multi-shell confinement under fixed volume; weak force as chiral phase transition between shells. Both emerge from the existing laws.
 - [BIG_PROBLEMS_STATUS.md](BIG_PROBLEMS_STATUS.md) — Status of the 11 major problems of physics: geometric solutions for hierarchy, dark matter, dark energy, matter–antimatter asymmetry, fine-structure constant, lepton masses, quantum-gravity continuum limit, and strong confinement; open items noted.
 
