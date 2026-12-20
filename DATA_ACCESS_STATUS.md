@@ -6,12 +6,14 @@ Date: 2026-12-20
 
 | Source | Result |
 |--------|--------|
-| NRAO LITTLE THINGS data portal (`science.nrao.edu/.../littlethings/data`) | HTTP 404 from this environment |
-| Per-galaxy LITTLE THINGS pages (`.../data/{galaxy}.html`) | HTTP 404 |
-| MPIA THINGS Data pages | Connection reset / RemoteDisconnected |
+| MPIA THINGS direct FITS (`.../NGC_2403/..._RO_MOM0_THINGS.FITS` and NA variants) | **RemoteDisconnected** |
+| MPIA THINGS Data.html | **RemoteDisconnected** |
+| NRAO LITTLE THINGS data portal | HTTP 404 |
+| Per-galaxy LITTLE THINGS pages | HTTP 404 |
+| Lowell LITTLE THINGS pages | 403 / 404 / DNS failure |
 | GitHub third-party cache (NGC 2403 mom0/mom1) | **Success** — only galaxy available |
 
-Bulk automated scrape of official THINGS / LITTLE THINGS Moment-0 FITS maps is **not currently possible** from this sandbox (portal paths return 404 or drop the connection).
+Bulk download of the stratified THINGS pilot batch is **not possible from this sandbox**. Failure mode is archive/network access, not missing analysis code.
 
 ## What remains available here
 
@@ -20,20 +22,18 @@ Bulk automated scrape of official THINGS / LITTLE THINGS Moment-0 FITS maps is *
 - Ranked-table workflow
 - NGC 2403 pilot results
 
-## What you should run locally
+## What to run outside this sandbox
 
-Download Moment-0 maps on a machine with browser/portal access:
+```bash
+mkdir -p fits/things && cd fits/things
+BASE="https://www.mpia.de/THINGS/Data"
+for g in NGC_2403 NGC_5194 NGC_3184 NGC_2841 NGC_5055 NGC_6946 NGC_7793 IC_2574; do
+  curl -L -O "${BASE}/${g}/${g}_RO_MOM0_THINGS.FITS"
+done
+```
 
-**LITTLE THINGS** (NRAO):
-- Portal: https://science.nrao.edu/science/surveys/littlethings/data
-- Target names: `[galaxy]_NA_X0_P_R.FITS` or `[galaxy]_R_X0_P_R.FITS`
-
-**THINGS** (MPIA):
-- Archive: http://www.mpia.de/THINGS
-- Target names: `[GALAXY]_NA_MOM0_THINGS.FITS` or `[GALAXY]_RO_MOM0_THINGS.FITS`
-
-Place files in a directory and point the nesting-score pipeline at them. The analysis code already used for NGC 2403 generalizes: for each FITS, downsample, mask, score, compare to morph-matched nulls, record z_null, Δshell, ring_closure, arc.
+Upload the resulting FITS (or a zip) into this workspace to fill the sample table: score, matched nulls, z_null, Δshell, ring_closure, arc.
 
 ## Status
 
-Survey-scale test is **blocked on data access**, not on method. Once a local folder of mom0 maps is available, the sample table can be filled without further methodological invention.
+Method ready. Multi-galaxy FITS not obtainable here. NGC 2403 remains the only real-map result.
